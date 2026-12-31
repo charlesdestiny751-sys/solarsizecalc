@@ -41,6 +41,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .ad{border:1px dashed var(--line);border-radius:9px;padding:13px;text-align:center;color:var(--mut);margin:12px 0;font-size:12px}
 details{border-top:1px solid var(--line);padding:11px 0}summary{font-weight:700;cursor:pointer}
 footer{max-width:1120px;margin:0 auto;padding:10px 16px 25px;color:var(--mut);font-size:13px}
+.footer-links{position:static;z-index:auto;overflow:visible;display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:10px;padding:0;background:transparent;border:0}
+.footer-links a{color:var(--g);font-weight:650}
+dialog.legal-dialog{width:min(600px,calc(100% - 24px));max-height:min(80vh,700px);padding:0;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);box-shadow:0 18px 60px #0005}
+dialog.legal-dialog::backdrop{background:#081426a8}
+.legal-dialog header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:var(--card);color:var(--ink);border-bottom:1px solid var(--line)}
+.legal-dialog h2{margin:0}
+.legal-dialog .legal-body{padding:10px 18px 18px;overflow:auto}
+.legal-dialog .legal-body p{margin:9px 0}
+.legal-dialog .legal-close{flex:none}
+.legal-dialog a{color:var(--g)}
 .toast{position:fixed;bottom:82px;left:50%;transform:translateX(-50%);background:var(--navy);color:white;padding:10px 15px;border-radius:10px;z-index:10;display:none;max-width:90%}
 @media(max-width:720px){.appliance{grid-template-columns:1fr 1fr 1fr}.appliance .check{grid-column:1/-1}.appliance .remove{grid-column:3}.appliance .field{min-width:0}}
 @media(min-width:900px){main{grid-template-columns:minmax(0,1fr) 290px;align-items:start}.maincol{min-width:0}aside{position:sticky;top:65px}}
@@ -147,7 +157,37 @@ footer{max-width:1120px;margin:0 auto;padding:10px 16px 25px;color:var(--mut);fo
 <div class="ad">Ad space</div>
 <div class="panel"><h3>Safety reminder</h3><p class="muted">Do not work on live electrical equipment. Ask a qualified installer to verify all wiring, breakers, earthing and system settings.</p></div>
 </aside></main>
-<footer>© <span id="year"></span> SolarSizeCalc. Estimates are informational, not a certified electrical design. Always obtain a qualified site assessment.</footer>
+<footer>
+<nav class="footer-links" aria-label="Legal and company information">
+ <a href="#about-us" data-legal="about">About Us</a>
+ <a href="#privacy-policy" data-legal="privacy">Privacy Policy</a>
+ <a href="#terms-affiliate" data-legal="terms">Terms &amp; Affiliate Disclosure</a>
+ <a href="#contact-us" data-legal="contact">Contact Us</a>
+</nav>
+© <span id="year"></span> SolarSizeCalc. Estimates are informational, not a certified electrical design. Always obtain a qualified site assessment.
+</footer>
+<dialog class="legal-dialog" id="legalDialog" aria-labelledby="legalDialogTitle">
+ <header><h2 id="legalDialogTitle"></h2><button class="legal-close" id="legalClose" type="button">Close</button></header>
+ <div class="legal-body">
+  <article data-legal-page="about" class="hidden">
+   <p>SolarSizeCalc is a free, independent online planning tool created to help homeowners, renters, and small businesses estimate inverter sizes, battery banks, and solar panel arrays before speaking with a certified installer.</p>
+   <p>Our goal is to make early solar planning easier to understand. The calculator and related planning features provide general estimates to help you prepare questions and compare options; they do not replace a site assessment or professional advice.</p>
+  </article>
+  <article data-legal-page="privacy" class="hidden">
+   <p>SolarSizeCalc runs its calculations locally in your browser. Saved projects and preferences may be stored in your browser's localStorage on your device; they are not sent to a SolarSizeCalc account or server by this tool. Clearing your browser storage may remove saved projects. We do not sell personal data.</p>
+   <p>Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites. Google's use of advertising cookies enables Google and its partners to serve ads based on visits to this site and/or other sites on the internet. Users can opt out of personalized advertising by visiting <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google's Ads Settings</a>.</p>
+   <p>Your browser may also offer controls for cookies and local storage. Restricting local storage can affect the saved-project feature.</p>
+  </article>
+  <article data-legal-page="terms" class="hidden">
+   <p>SolarSizeCalc is provided for general information and preliminary planning. All solar and electrical sizing results are estimates only, not certified engineering designs, installation instructions, or a guarantee of system performance. Actual requirements depend on the site, equipment, local conditions, and applicable codes.</p>
+   <p>You must hire a licensed electrician to review and verify the design before purchasing or installing equipment. Do not rely on these estimates as a substitute for professional engineering, electrical, or safety advice.</p>
+   <p><strong>Affiliate disclosure:</strong> SolarSizeCalc participates in affiliate marketing programs, such as Amazon Associates and Jumia KOL. We may earn a small commission when you make a qualifying purchase through an affiliate link, at no extra cost to you. Affiliate relationships do not change the estimates produced by this tool.</p>
+  </article>
+  <article data-legal-page="contact" class="hidden">
+   <p>For feedback, bug reports, or business inquiries, email us at <a href="mailto:oscaraplha123@gmail.com">oscaraplha123@gmail.com</a>.</p>
+  </article>
+ </div>
+</dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 "use strict";
@@ -282,6 +322,8 @@ const questions=[{q:"What does kWh measure?",opts:["Energy used over time","Inst
 $("quizBtn").onclick=()=>{qi=0;showQuiz()};
 function showQuiz(){const q=questions[qi];$("quiz").classList.remove("hidden");$("quiz").innerHTML=`<b>Question ${qi+1} of ${questions.length}</b><p>${q.q}</p>${q.opts.map((o,i)=>`<button data-answer="${i}">${o}</button>`).join(" ")}`;$("quiz").querySelectorAll("[data-answer]").forEach(b=>b.onclick=()=>{const correct=+b.dataset.answer===q.a;toast((correct?"Correct. ":"Not quite. ")+q.why);qi++;if(qi<questions.length)showQuiz();else{$("quiz").innerHTML="<b>Quiz complete!</b><p>Keep learning and always verify real installations with a professional.</p>"}})}
 $("themeBtn").onclick=()=>{const dark=document.documentElement.dataset.theme!=="dark";document.documentElement.dataset.theme=dark?"dark":"light";writeStore("ssc_theme",dark?"dark":"light")};
+document.querySelectorAll("[data-legal]").forEach(link=>link.addEventListener("click",event=>{event.preventDefault();const page=link.dataset.legal;document.querySelectorAll("[data-legal-page]").forEach(section=>section.classList.toggle("hidden",section.dataset.legalPage!==page));$("legalDialogTitle").textContent=link.textContent;$("legalDialog").showModal()}));
+$("legalClose").onclick=()=>$("legalDialog").close();
 if(readStore("ssc_theme","light")==="dark")document.documentElement.dataset.theme="dark";
 $("year").textContent=new Date().getFullYear();
 renderAppliances();calculate();renderProjects();budget();savings();updateCompare();
