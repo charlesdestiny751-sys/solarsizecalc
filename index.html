@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Free solar and inverter sizing, solar budget planning, energy savings estimates and solar project tracking.">
 <meta name="theme-color" content="#0b1f3a">
+<meta property="og:site_name" content="SolarSizeCalc" />
+<meta property="og:title" content="SolarSizeCalc — Free Solar &amp; Inverter Sizing Calculator" />
 <title>SolarSizeCalc — Solar Planning Made Clear</title>
 <style>
 :root{color-scheme:light;--bg:#f2f6f4;--card:#fff;--ink:#0b1f3a;--mut:#52627a;--line:#d5e0da;--g:#0f7a4a;--sun:#f5b82e;--navy:#0b1f3a;--bad:#b42318;--shadow:0 8px 28px #0b1f3a0d}
@@ -31,7 +33,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .appliance input{padding:7px}
 .cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
 .metric{background:var(--navy);color:#fff;border-radius:12px;padding:14px;border-left:5px solid var(--sun);min-width:0}
-.metric span{display:block;color:#dce5f0;font-size:.82rem}.metric strong{display:block;font-size:1.45rem;overflow-wrap:anywhere}.metric small{color:#dce5f0}
+.metric span{display:block;color:#dce5f0;font-size:.82rem}.metric strong{display:block;font-size:1.45rem;overflow-wrap:anywhere;margin-bottom:4px}.metric small{color:#dce5f0}
 .notice{padding:10px 12px;border-left:4px solid var(--sun);background:color-mix(in srgb,var(--sun) 10%,var(--card));border-radius:5px;margin:9px 0}
 .good{border-left-color:var(--g)}.bad{border-left-color:var(--bad)}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
@@ -42,6 +44,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 details{border-top:1px solid var(--line);padding:11px 0}summary{font-weight:700;cursor:pointer}
 footer{max-width:1120px;margin:0 auto;padding:10px 16px 25px;color:var(--mut);font-size:13px}
 footer a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+footer .footer-links{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px}
 .affiliate-link{width:100%;margin-top:8px}.affiliate-disclosure{font-size:11px;margin:4px 0 0;text-align:center}
 dialog{width:min(520px,calc(100% - 32px));max-height:min(80vh,720px);overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 16px 48px #0b1f3a40}
 dialog::backdrop{background:#06122399}.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.dialog-head h2{margin:0}.dialog-head button{padding:5px 10px}
@@ -153,7 +156,7 @@ dialog::backdrop{background:#06122399}.dialog-head{display:flex;align-items:cent
 <div class="ad">Ad space</div>
 <div class="panel"><h3>Safety reminder</h3><p class="muted">Do not work on live electrical equipment. Ask a qualified installer to verify all wiring, breakers, earthing and system settings.</p></div>
 </aside></main>
-<footer>© <span id="year"></span> SolarSizeCalc. Estimates are informational, not a certified electrical design. Always obtain a qualified site assessment. <span aria-hidden="true">·</span> <a href="#about" data-info="about">About Us</a> <span aria-hidden="true">·</span> <a href="#privacy" data-info="privacy">Privacy Policy</a> <span aria-hidden="true">·</span> <a href="#affiliate" data-info="affiliate">Affiliate Disclosure</a> <span aria-hidden="true">·</span> <a href="#contact" data-info="contact">Contact Us</a></footer>
+<footer><div class="footer-links"><a href="#about" data-info="about">About Us</a><span aria-hidden="true">·</span><a href="#privacy" data-info="privacy">Privacy Policy</a><span aria-hidden="true">·</span><a href="#terms" data-info="terms">Terms &amp; Affiliate Disclosure</a><span aria-hidden="true">·</span><a href="#contact" data-info="contact">Contact Us</a></div><p>© <span id="year"></span> SolarSizeCalc. Estimates are informational, not a certified electrical design. Always obtain a qualified site assessment.</p></footer>
 <dialog id="infoDialog" aria-labelledby="dialogTitle">
  <div class="dialog-head"><h2 id="dialogTitle"></h2><button type="button" id="dialogClose" aria-label="Close dialog">Close</button></div>
  <div id="dialogContent"></div>
@@ -293,13 +296,13 @@ $("quizBtn").onclick=()=>{qi=0;showQuiz()};
 function showQuiz(){const q=questions[qi];$("quiz").classList.remove("hidden");$("quiz").innerHTML=`<b>Question ${qi+1} of ${questions.length}</b><p>${q.q}</p>${q.opts.map((o,i)=>`<button data-answer="${i}">${o}</button>`).join(" ")}`;$("quiz").querySelectorAll("[data-answer]").forEach(b=>b.onclick=()=>{const correct=+b.dataset.answer===q.a;toast((correct?"Correct. ":"Not quite. ")+q.why);qi++;if(qi<questions.length)showQuiz();else{$("quiz").innerHTML="<b>Quiz complete!</b><p>Keep learning and always verify real installations with a professional.</p>"}})}
 $("themeBtn").onclick=()=>{const dark=document.documentElement.dataset.theme!=="dark";document.documentElement.dataset.theme=dark?"dark":"light";writeStore("ssc_theme",dark?"dark":"light")};
 const infoContent={
- about:["About SolarSizeCalc","SolarSizeCalc is a planning tool for estimating household energy use, solar system components, project budgets and potential bill savings. Its results are educational estimates, not certified electrical designs."],
- privacy:["Privacy Policy","Calculator settings, saved projects and theme preference are stored in this browser using local storage. They are not synced to an account by this page. If you choose to use an external search, sharing, or shopping link, the destination service may receive information according to its own privacy policy."],
- affiliate:["Affiliate Disclosure","As an Amazon Associate, SolarSizeCalc earns from qualifying purchases. This may provide a commission when you shop through an affiliate link, at no additional cost to you."],
- contact:["Contact Us","This page does not currently publish a contact email or contact form. Please use the channel through which you accessed SolarSizeCalc to contact the site owner."]
+ about:["About SolarSizeCalc","SolarSizeCalc is a free, independent online solar planning tool created to help homeowners, renters, and small businesses estimate inverter sizes, battery banks, and solar panel arrays before speaking with a certified installer."],
+ privacy:["Privacy Policy","SolarSizeCalc runs calculations locally in your browser and uses localStorage for saved projects. We do not sell personal data. Google AdSense and other third-party vendors may use cookies to serve ads based on your prior visits to this site or other websites. You can manage ad preferences in "],
+ terms:["Terms & Affiliate Disclosure","All solar and electrical sizing results are preliminary planning estimates only and are not certified engineering designs. Hire a licensed electrician before purchasing or installing equipment. SolarSizeCalc participates in affiliate programs, including Amazon Associates, and may earn commissions from qualifying purchases at no extra cost to you."],
+ contact:["Contact Us","Email solarsizecalc@gmail.com for feedback, bug reports, or partnerships."]
 };
 const infoDialog=$("infoDialog");
-document.querySelectorAll("[data-info]").forEach(link=>link.addEventListener("click",event=>{event.preventDefault();const [title,content]=infoContent[link.dataset.info];$("dialogTitle").textContent=title;$("dialogContent").textContent=content;infoDialog.showModal()}));
+document.querySelectorAll("[data-info]").forEach(link=>link.addEventListener("click",event=>{event.preventDefault();const [title,content]=infoContent[link.dataset.info];$("dialogTitle").textContent=title;const body=$("dialogContent");body.textContent=content;if(link.dataset.info==="privacy"){const adsLink=document.createElement("a");adsLink.href="https://adssettings.google.com/";adsLink.target="_blank";adsLink.rel="noopener";adsLink.textContent="Google Ads Settings";body.append(adsLink,document.createTextNode("."))}infoDialog.showModal()}));
 $("dialogClose").onclick=()=>infoDialog.close();
 infoDialog.addEventListener("click",event=>{if(event.target===infoDialog)infoDialog.close()});
 if(readStore("ssc_theme","light")==="dark")document.documentElement.dataset.theme="dark";
