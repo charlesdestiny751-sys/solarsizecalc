@@ -45,7 +45,7 @@ details{border-top:1px solid var(--line);padding:11px 0}summary{font-weight:700;
 footer{max-width:1120px;margin:0 auto;padding:10px 16px 25px;color:var(--mut);font-size:13px}
 footer a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 footer .footer-links{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px}
-.affiliate-link{width:100%;margin-top:8px}.affiliate-disclosure{font-size:11px;margin:4px 0 0;text-align:center}
+.affiliate-link{width:100%;margin-top:8px}.affiliate-link.jumia-link{background:#f68b1e;border-color:#f68b1e;color:#fff}.affiliate-link.jumia-link:hover{background:#df7410;border-color:#df7410}.affiliate-disclosure{font-size:11px;margin:4px 0 0;text-align:center}
 dialog{width:min(520px,calc(100% - 32px));max-height:min(80vh,720px);overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 16px 48px #0b1f3a40}
 dialog::backdrop{background:#06122399}.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.dialog-head h2{margin:0}.dialog-head button{padding:5px 10px}
 .toast{position:fixed;bottom:82px;left:50%;transform:translateX(-50%);background:var(--navy);color:white;padding:10px 15px;border-radius:10px;z-index:10;display:none;max-width:90%}
@@ -142,8 +142,10 @@ dialog::backdrop{background:#06122399}.dialog-head{display:flex;align-items:cent
 <label class="field">Your country / city<input id="marketLocation" placeholder="e.g. Uyo, Nigeria"></label>
 </div>
 <div class="actions"><button class="primary" id="searchProducts">Search equipment online</button><button id="searchInstallers">Find installers near me</button></div>
-<a class="btn primary affiliate-link" href="https://amazon.com" target="_blank" rel="nofollow sponsored noopener">Check Solar Kit &amp; Inverter Prices (Amazon)</a>
-<p class="muted affiliate-disclosure">As an Amazon Associate, SolarSizeCalc earns from qualifying purchases.</p>
+<a class="btn primary affiliate-link" href="https://amazon.com/?tag=solarsizecalc-20" target="_blank" rel="nofollow sponsored noopener">Check Solar Kit &amp; Inverter Prices (Amazon)</a>
+<a class="btn affiliate-link jumia-link" href="https://jmia.io" target="_blank" rel="nofollow sponsored noopener">Check Inverter Prices in Nigeria (Jumia)</a>
+<a class="btn affiliate-link jumia-link" href="https://jmia.io" target="_blank" rel="nofollow sponsored noopener">Check Solar Kits &amp; Chargers (Jumia)</a>
+<p class="muted affiliate-disclosure">As an Amazon Associate and Jumia Affiliate, SolarSizeCalc earns from qualifying purchases.</p>
 <div class="notice">Before paying a supplier, verify the product model, warranty, certifications, battery-inverter compatibility, return policy and independent business references. Never pay based only on a listing.</div>
 <h3>Supplier price checklist</h3><ul><li>Exact brand and model number</li><li>Rated power and surge rating</li><li>Battery chemistry, voltage and usable kWh</li><li>Panel wattage and electrical specifications</li><li>Warranty terms and local after-sales support</li><li>Installation, protection and transport costs</li></ul>
 <div class="ad">Advertisement space — connect an approved ad provider before displaying ads.</div>
@@ -151,7 +153,7 @@ dialog::backdrop{background:#06122399}.dialog-head{display:flex;align-items:cent
 </div>
 
 <aside>
-<div class="panel"><h3>Project snapshot</h3><p class="muted">Your latest calculator estimate</p><div id="sideSnapshot">No estimate yet.</div><button class="primary" style="width:100%;margin-top:8px" data-goto="calculator">Open calculator</button><a class="btn primary affiliate-link" href="https://amazon.com" target="_blank" rel="nofollow sponsored noopener">Check Solar Kit &amp; Inverter Prices (Amazon)</a><p class="muted affiliate-disclosure">As an Amazon Associate, SolarSizeCalc earns from qualifying purchases.</p></div>
+<div class="panel"><h3>Project snapshot</h3><p class="muted">Your latest calculator estimate</p><div id="sideSnapshot">No estimate yet.</div><button class="primary" style="width:100%;margin-top:8px" data-goto="calculator">Open calculator</button><a class="btn primary affiliate-link" href="https://amazon.com/?tag=solarsizecalc-20" target="_blank" rel="nofollow sponsored noopener">Check Solar Kit &amp; Inverter Prices (Amazon)</a><a class="btn affiliate-link jumia-link" href="https://jmia.io" target="_blank" rel="nofollow sponsored noopener">Check Inverter Prices in Nigeria (Jumia)</a><a class="btn affiliate-link jumia-link" href="https://jmia.io" target="_blank" rel="nofollow sponsored noopener">Check Solar Kits &amp; Chargers (Jumia)</a><p class="muted affiliate-disclosure">As an Amazon Associate and Jumia Affiliate, SolarSizeCalc earns from qualifying purchases.</p></div>
 <div class="panel"><h3>Keep your estimate</h3><p class="muted">Save your setup in this browser so you can compare it later.</p><button id="sideSave" style="width:100%">Save current project</button></div>
 <div class="ad">Ad space</div>
 <div class="panel"><h3>Safety reminder</h3><p class="muted">Do not work on live electrical equipment. Ask a qualified installer to verify all wiring, breakers, earthing and system settings.</p></div>
